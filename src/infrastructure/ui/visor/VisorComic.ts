@@ -4,8 +4,9 @@ import type { Pagina } from '@/domain/entities/Pagina';
 import { EntradaTeclado } from './EntradaTeclado';
 import { GestosTactiles } from './GestosTactiles';
 
-/** Extensiones de archivo aceptadas al abrir. */
-const EXTENSIONES_ACEPTADAS = /\.(cbz|zip)$/i;
+/** Extensiones de archivo aceptadas al abrir (el formato real lo decide el
+ *  enrutador por magic bytes; la extensión es solo un filtro amable). */
+const EXTENSIONES_ACEPTADAS = /\.(cbz|cbr|zip|rar)$/i;
 
 /** Estados visuales del visor; solo uno es visible a la vez. */
 type EstadoVisor = 'vacio' | 'cargando' | 'lectura' | 'error';
@@ -84,7 +85,7 @@ export class VisorComic {
 
   private async abrirArchivo(archivo: File): Promise<void> {
     if (!EXTENSIONES_ACEPTADAS.test(archivo.name)) {
-      this.mostrarError(`"${archivo.name}" no es un archivo .cbz ni .zip.`);
+      this.mostrarError(`"${archivo.name}" no es un archivo de cómic (.cbz, .cbr, .zip o .rar).`);
       return;
     }
 

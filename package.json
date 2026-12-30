@@ -5,14 +5,17 @@
   "license": "AGPL-3.0-only",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/copiar-libarchive.mjs",
     "dev": "vite",
+    "prebuild": "node scripts/copiar-libarchive.mjs",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest"
   },
   "dependencies": {
-    "jszip": "^3.10.2"
+    "jszip": "^3.10.2",
+    "libarchive.js": "^2.0.2"
   },
   "devDependencies": {
     "@types/node": "^26.6.12",

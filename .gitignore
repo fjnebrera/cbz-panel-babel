@@ -11,3 +11,10 @@ dist/
 
 # Basura de sistema
 .DS_Store
+
+# Worker y wasm de libarchive.js, copiados desde node_modules
+# por `predev`/`prebuild` (no son artefactos fuente)
+public/libarchive/
+
+# Herramientas locales de desarrollo (comandos personales de OpenCode)
+.opencode/

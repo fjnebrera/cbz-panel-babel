@@ -18,3 +18,9 @@ export class ComicIlegibleError extends ErrorDominio {}
 
 /** Datos insuficientes o inválidos para construir una página. */
 export class PaginaInvalidaError extends ErrorDominio {}
+
+/** El archivo está cifrado con contraseña y no puede abrirse. */
+export class ComicCifradoError extends ErrorDominio {}
+
+/** El archivo no corresponde a ningún formato de cómic soportado. */
+export class FormatoNoSoportadoError extends ErrorDominio {}

@@ -4,19 +4,16 @@ import type { Comic } from '@/domain/entities/Comic';
 import type { Pagina } from '@/domain/entities/Pagina';
 import { ComicIlegibleError } from '@/domain/errores/ErroresDominio';
 import { ComicZipMapper } from './mappers/ComicZipMapper';
-
-/** Extensiones de imagen admitidas como página de cómic. */
-const PATRON_IMAGEN = /\.(jpe?g|png|webp)$/i;
+import { rutasDePaginas } from '../compartido/rutasDePaginas';
 
 /**
  * Adaptador de infraestructura del puerto `LectorComicPort`: lee un .cbz
  * (un zip de imágenes) con JSZip.
  *
- * - filtra solo páginas de imagen, ignorando la basura habitual
- *   (`__MACOSX`, ficheros ocultos, directorios)
- * - ordena por ruta completa con orden natural (`pagina_2` < `pagina_10`)
- * - descomprime las entradas en secuencia, para mantener bajo el pico de
- *   memoria (solo hay una página inflada cada vez)
+ * El filtrado de páginas y el orden natural de lectura viven en el helper
+ * compartido `rutasDePaginas` (común a todos los formatos). Este adaptador
+ * descomprime las entradas en secuencia, para mantener bajo el pico de
+ * memoria (solo hay una página inflada cada vez).
  */
 export class CbzZipAdapter implements LectorComicPort {
   async abrir(origen: Blob, nombreArchivo: string): Promise<Comic> {
@@ -29,7 +26,10 @@ export class CbzZipAdapter implements LectorComicPort {
       );
     }
 
-    const rutas = this.rutasOrdenadas(zip);
+    const candidatas = Object.values(zip.files)
+      .filter((entrada) => !entrada.dir)
+      .map((entrada) => entrada.name);
+    const rutas = rutasDePaginas(candidatas);
     const paginas: Pagina[] = [];
 
     for (const [posicion, ruta] of rutas.entries()) {
@@ -49,22 +49,5 @@ export class CbzZipAdapter implements LectorComicPort {
     // La invariante «al menos una página» la impone el propio dominio:
     // `Comic.crear` lanza `ComicVacioError` si no hay páginas.
     return ComicZipMapper.aComic(nombreArchivo, paginas);
-  }
-
-  /** Rutas de imagen válidas, en orden natural de lectura. */
-  private rutasOrdenadas(zip: JSZip): string[] {
-    return Object.values(zip.files)
-      .filter((entrada) => !entrada.dir)
-      .map((entrada) => entrada.name)
-      .filter((ruta) => PATRON_IMAGEN.test(ruta))
-      .filter((ruta) => this.esVisible(ruta))
-      .sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
-  }
-
-  /** Descarta segmentos ocultos (`.archivo`) y metadatos de sistema (`__MACOSX`). */
-  private esVisible(ruta: string): boolean {
-    return ruta.split('/').every(
-      (segmento) => segmento.length > 0 && !segmento.startsWith('.') && !segmento.startsWith('__'),
-    );
   }
 }
