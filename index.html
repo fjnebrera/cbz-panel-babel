@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#0f1216" />
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%AC%3C/text%3E%3C/svg%3E"
+    />
+    <title>CBZ Panel Babel</title>
+  </head>
+  <body>
+    <div id="app">
+      <header id="barra-superior" class="barra barra-superior" hidden>
+        <h1 id="titulo-comic" class="barra-titulo">CBZ Panel Babel</h1>
+        <button id="btn-abrir" class="boton boton-secundario" type="button">Abrir cómic…</button>
+        <input id="entrada-cbz" type="file" accept=".cbz,.zip,application/zip" hidden />
+      </header>
+
+      <main id="visor" class="visor">
+        <section id="estado-vacio" class="estado">
+          <div class="estado-tarjeta">
+            <h2>CBZ Panel Babel</h2>
+            <p>Abre un cómic <code>.cbz</code> y léeelo aquí mismo, sin subir nada a ningún servidor.</p>
+            <button id="btn-abrir-inicial" class="boton boton-primario" type="button">Abrir cómic…</button>
+            <p class="estado-pista">También puedes arrastrar el archivo hasta esta zona.</p>
+          </div>
+        </section>
+
+        <div id="estado-cargando" class="estado estado-cargando" hidden>
+          <div class="spinner" role="status" aria-label="Descomprimiendo cómic"></div>
+          <p>Descomprimiendo páginas…</p>
+        </div>
+
+        <img id="imagen-pagina" class="pagina" alt="Página actual del cómic" hidden />
+
+        <div id="estado-error" class="estado estado-error" hidden>
+          <div class="estado-tarjeta">
+            <p id="mensaje-error"></p>
+            <button id="btn-reintentar" class="boton boton-secundario" type="button">Abrir otro cómic…</button>
+          </div>
+        </div>
+      </main>
+
+      <footer id="barra-inferior" class="barra barra-inferior" hidden>
+        <button id="btn-anterior" class="boton boton-navegacion" type="button" aria-label="Página anterior">
+          ◀ Anterior
+        </button>
+        <span id="indicador" class="indicador">– / –</span>
+        <button id="btn-siguiente" class="boton boton-navegacion" type="button" aria-label="Página siguiente">
+          Siguiente ▶
+        </button>
+      </footer>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

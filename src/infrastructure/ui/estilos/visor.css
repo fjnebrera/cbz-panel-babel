@@ -1,0 +1,265 @@
+/* ═══ Tema ═══════════════════════════════════════════════════════ */
+
+:root {
+  color-scheme: dark;
+  --fondo: #0f1216;
+  --superficie: #1a2028;
+  --borde: #2a323d;
+  --texto: #e9ebee;
+  --texto-suave: #9aa3ad;
+  --acento: #6ea8fe;
+  --peligro: #ff7a7a;
+  --radio: 12px;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+/* El atributo hidden siempre gana a cualquier display de autor */
+[hidden] {
+  display: none !important;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ═══ Estructura ══════════════════════════════════════════════════ */
+
+#app {
+  display: flex;
+  flex-direction: column;
+  height: 100dvh;
+}
+
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 16px;
+  background: var(--superficie);
+}
+
+.barra-superior {
+  justify-content: space-between;
+  border-bottom: 1px solid var(--borde);
+  padding-top: max(10px, env(safe-area-inset-top));
+}
+
+.barra-titulo {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 600;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.barra-inferior {
+  justify-content: center;
+  border-top: 1px solid var(--borde);
+  padding-bottom: max(10px, env(safe-area-inset-bottom));
+}
+
+/* ═══ Visor ═══════════════════════════════════════════════════════ */
+
+.visor {
+  position: relative;
+  display: grid;
+  flex: 1;
+  /* Celda con tamaño definitivo en ambos ejes: así el max-width/max-height
+     de la <img> tiene un 100% real contra el que resolverse. Con una fila
+     auto, la página renderizaba a su tamaño natural y desbordaba. */
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr);
+  place-items: center;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: var(--fondo);
+  touch-action: none; /* el swipe navega; la página siempre cabe en pantalla */
+  user-select: none;
+}
+
+.pagina {
+  display: block;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+.visor.soltando::after {
+  content: "Suelta el cómic para abrirlo";
+  position: absolute;
+  inset: 14px;
+  display: grid;
+  place-items: center;
+  border: 2px dashed var(--acento);
+  border-radius: var(--radio);
+  background: rgb(110 168 254 / 8%);
+  color: var(--acento);
+  font-weight: 600;
+}
+
+/* ═══ Estados ══════════════════════════════════════════════════════ */
+
+.estado {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+
+.estado-tarjeta {
+  max-width: 420px;
+  padding: 28px 32px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--superficie);
+  text-align: center;
+}
+
+.estado-tarjeta h2 {
+  margin: 0 0 8px;
+}
+
+.estado-tarjeta p {
+  margin: 0 0 16px;
+  color: var(--texto-suave);
+  line-height: 1.5;
+}
+
+.estado-tarjeta code {
+  color: var(--acento);
+  font-size: 0.9em;
+}
+
+.estado-pista {
+  margin: 16px 0 0;
+  font-size: 0.85rem;
+}
+
+.estado-cargando {
+  gap: 14px;
+  color: var(--texto-suave);
+}
+
+.estado-error p {
+  color: var(--peligro);
+  font-weight: 600;
+}
+
+/* ═══ Cargando ════════════════════════════════════════════════════ */
+
+.spinner {
+  width: 44px;
+  height: 44px;
+  border: 4px solid var(--borde);
+  border-top-color: var(--acento);
+  border-radius: 50%;
+  animation: girar 0.9s linear infinite;
+}
+
+@keyframes girar {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spinner {
+    animation-duration: 2.4s;
+  }
+}
+
+/* ═══ Botones ══════════════════════════════════════════════════════ */
+
+.boton {
+  appearance: none;
+  border: 1px solid transparent;
+  border-radius: var(--radio);
+  padding: 10px 18px;
+  background: transparent;
+  color: var(--texto);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: border-color 120ms ease, color 120ms ease, transform 120ms ease;
+}
+
+.boton:active {
+  transform: scale(0.97);
+}
+
+.boton-primario {
+  background: var(--acento);
+  color: #0b1524;
+}
+
+.boton-secundario {
+  border-color: var(--borde);
+}
+
+.boton-secundario:hover {
+  border-color: var(--acento);
+}
+
+.boton-navegacion {
+  min-width: 72px;
+  min-height: 48px; /* objetivo táctil cómodo */
+  border-color: var(--borde);
+}
+
+.boton-navegacion:hover:not(:disabled) {
+  border-color: var(--acento);
+  color: var(--acento);
+}
+
+.boton-navegacion:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.indicador {
+  min-width: 96px;
+  color: var(--texto-suave);
+  font-variant-numeric: tabular-nums;
+  text-align: center;
+}
+
+/* ═══ Adaptación a pantallas ══════════════════════════════════════ */
+
+/* Táctil: objetivos de toque mínimos de 48px en todo */
+@media (pointer: coarse) {
+  .boton {
+    min-height: 48px;
+  }
+}
+
+/* Escritorio: barras más despejadas */
+@media (min-width: 900px) {
+  .barra {
+    padding: 12px 24px;
+  }
+
+  .boton-navegacion {
+    min-width: 96px;
+  }
+
+  .estado-tarjeta {
+    padding: 36px 44px;
+  }
+}

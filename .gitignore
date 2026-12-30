@@ -1,0 +1,13 @@
+node_modules/
+dist/
+
+# Cómics de prueba o uso personal
+*.cbz
+*.cbr
+
+# Secretos (BYOK): nunca al repositorio
+.env
+.env.*
+
+# Basura de sistema
+.DS_Store
